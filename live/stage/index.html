@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>무대 화면 · 공부가 예배가 될 때</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root { --g:#1F4E3D; --o:#E8742A; --cream:#FFF8EC; --ink:#1E2A24; }
+  html,body { margin:0; height:100%; background:#000; overflow:hidden; font-family:"Noto Sans KR",system-ui,sans-serif; cursor:none; }
+  body.mouse { cursor:default; }
+  #st { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+  #cv, #ov { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+  #cv { image-rendering:pixelated; }
+  .px { font-family:"Press Start 2P",monospace; }
+  /* 예배당 앞 스크린 */
+  #scr { position:absolute; left:520px; top:25px; width:880px; height:260px; color:#F4F1E8; display:flex; flex-direction:column; justify-content:center; padding:18px 34px; box-sizing:border-box; }
+  #scr .lb { font-size:22px; color:#F2B27A; font-weight:700; letter-spacing:1px; }
+  #scr .tt { font-size:40px; font-weight:900; line-height:1.25; margin:4px 0 10px; word-break:keep-all; }
+  #scr .sub { font-size:24px; color:#CFE3D8; }
+  #scr ol { margin:4px 0 0; padding:0; list-style:none; }
+  #scr li { font-size:25px; line-height:1.35; margin:5px 0; word-break:keep-all; }
+  #scr li b { color:#F2B27A; margin-right:10px; font-family:"Press Start 2P",monospace; font-size:18px; }
+  /* QR */
+  #qr { position:absolute; right:34px; top:300px; width:400px; background:#FFF8EC; border-radius:22px; padding:24px 24px 20px; box-sizing:border-box; text-align:center; box-shadow:0 10px 0 rgba(0,0,0,.35); }
+  #qr .qb { background:#fff; padding:14px; border-radius:12px; display:inline-block; }
+  #qr .qb img, #qr .qb canvas { display:block; width:300px; height:300px; }
+  #qr .go { font-size:30px; font-weight:900; color:var(--g); margin-top:14px; }
+  #qr .url { font-size:19px; color:#6B7A72; margin-top:4px; }
+  #qr .n { font-size:24px; color:var(--o); font-weight:900; margin-top:8px; }
+  #qr.small { width:220px; top:300px; right:20px; padding:14px; border-radius:16px; } /* 오른쪽 아래 문(입장 걸음)을 가리지 않게 위쪽에 */
+  #qr.small .qb { padding:8px; }
+  #qr.small .qb img, #qr.small .qb canvas { width:170px; height:170px; }
+  #qr.small .go { font-size:19px; margin-top:8px; }
+  #qr.small .url, #qr.small .n { display:none; }
+  #qrfull { position:absolute; inset:0; background:rgba(15,35,28,.94); display:none; flex-direction:column; align-items:center; justify-content:center; color:#fff; }
+  #qrfull.on { display:flex; }
+  #qrfull .qb { background:#fff; padding:28px; border-radius:24px; }
+  #qrfull .qb img, #qrfull .qb canvas { width:620px; height:620px; display:block; }
+  #qrfull .go { font-size:56px; font-weight:900; margin-top:34px; }
+  #qrfull .url { font-size:32px; color:#CFE3D8; margin-top:10px; }
+  /* 승인된 답 목록 */
+  #alist { position:absolute; left:22px; top:300px; width:600px; max-height:696px; background:rgba(16,36,28,.86); border-radius:18px; color:#F4F1E8; padding:18px 18px 10px; box-sizing:border-box; overflow:hidden; display:none; }
+  #alist.on { display:block; }
+  #alist h3 { margin:0 0 12px; font-size:24px; color:#F2B27A; }
+  #alist h3 span { color:#CFE3D8; font-weight:400; font-size:20px; margin-left:8px; }
+  #alist .it { padding:10px 14px; border-radius:12px; margin-bottom:8px; background:rgba(255,255,255,.06); font-size:22px; line-height:1.4; word-break:keep-all; }
+  #alist .it .m { font-size:17px; color:#A9C7B8; margin-bottom:2px; }
+  #alist .it.done { opacity:.45; }
+  #alist .it.sel { background:#E8742A; color:#fff; opacity:1; }
+  #alist .it.sel .m { color:#FFE3CC; }
+  #alist .empty { font-size:21px; color:#A9C7B8; line-height:1.6; white-space:pre-line; }
+  /* 크게 보기 카드 */
+  #card { position:absolute; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; }
+  #card.on { display:flex; }
+  #card .bx { width:1240px; min-height:520px; background:#FFF8EC; border-radius:28px; display:flex; gap:44px; align-items:center; padding:48px 60px; box-sizing:border-box; box-shadow:0 14px 0 rgba(0,0,0,.35); }
+  #card .av { flex:none; width:230px; height:300px; background:linear-gradient(#F3E9D6,#EADBC0); border-radius:20px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; box-sizing:border-box; }
+  #card canvas { image-rendering:pixelated; }
+  #card .q { font-size:24px; color:#6B7A72; line-height:1.4; word-break:keep-all; }
+  #card .q b { color:var(--o); margin-right:8px; }
+  #card .tx { font-size:50px; font-weight:900; color:var(--ink); line-height:1.35; margin:18px 0 20px; word-break:keep-all; }
+  #card .who { font-size:28px; color:var(--g); font-weight:700; }
+  /* 아래 띠 */
+  #bar { position:absolute; left:0; right:0; bottom:0; height:60px; background:rgba(10,20,16,.88); color:#DDE9E2; display:flex; align-items:center; gap:22px; padding:0 24px; font-size:20px; transition:opacity .4s; }
+  #bar.hide { opacity:0; }
+  #bar .bd { font-family:"Press Start 2P",monospace; font-size:14px; padding:6px 10px; border-radius:6px; background:#3FA796; color:#06281E; }
+  #bar .bd.local { background:#E0B33A; } #bar .bd.demo { background:#B54C6A; color:#fff; }
+  #bar b { color:#fff; }
+  #bar .md { color:#F2B27A; font-weight:700; }
+  #bar .ks { margin-left:auto; color:#8FAE9F; font-size:17px; }
+  #bar .warn { color:#FFB4A0; }
+  #toast { position:absolute; left:50%; top:40%; transform:translateX(-50%); background:rgba(10,20,16,.92); color:#fff; font-size:30px; padding:20px 34px; border-radius:16px; opacity:0; transition:.3s; pointer-events:none; }
+  #toast.on { opacity:1; }
+</style>
+</head>
+<body>
+<div id="st">
+  <canvas id="cv" width="384" height="216"></canvas>
+  <canvas id="ov" width="1920" height="1080"></canvas>
+  <div id="scr"></div>
+  <div id="alist"></div>
+  <div id="qr"><div class="qb" id="qr1"></div><div class="go">QR 찍고 입장하기</div><div class="url" id="qurl"></div><div class="n" id="qn"></div></div>
+  <div id="qrfull"><div class="qb" id="qr2"></div><div class="go">QR 찍고 입장하기</div><div class="url" id="qurl2"></div></div>
+  <div id="card"><div class="bx"><div class="av"><canvas id="cc"></canvas></div><div style="flex:1"><div class="q" id="cq"></div><div class="tx" id="ct"></div><div class="who" id="cw"></div></div></div></div>
+  <div id="bar"></div>
+  <div id="toast"></div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../live.js"></script>
+<script>
+(function () {
+  const L = window.CLive, C = L.CFG, Q = new URLSearchParams(location.search);
+  const DEMO = Q.has("demo");
+  const KEY = DEMO ? "" : L.hostKey();
+  const $ = id => document.getElementById(id);
+  const W = 384, H = 216, S = 5;
+  const PARTS = [null, null, "p1", "p2", "p3", "qa"]; // 화면 번호 → 부(1 입장, 2 1부 끝, 3 2부 끝, 4 3부 끝, 5 질의응답)
+  const partOf = p => (C.parts || []).find(x => x.part === p) || { label: "", title: "", qs: [] };
+
+  // 화면 맞추기(16:9, 남는 곳은 검게)
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    const st = $("st"); st.style.transform = "scale(" + k + ")";
+    st.style.left = (innerWidth - 1920 * k) / 2 + "px"; st.style.top = (innerHeight - 1080 * k) / 2 + "px";
+  }
+  addEventListener("resize", fit); fit();
+
+  // ── 예배당 배경 ───────────────────────────────────
+  const ROWS = [0, 1, 2, 3, 4, 5, 6, 7].map(i => 100 + 15 * i);
+  const LX = [], RX = [];
+  for (let x = 40; x <= 160; x += 12) LX.push(x);
+  for (let x = 210; x <= 330; x += 12) RX.push(x);
+  // 앞줄·가운데부터 채운다
+  const SEATS = [];
+  ROWS.forEach((y, r) => { const l = LX.slice().reverse(); for (let i = 0; i < 11; i++) { SEATS.push({ x: l[i], y, r }); SEATS.push({ x: RX[i], y, r }); } });
+  const STAND = [];
+  for (let y = 104; y <= 206; y += 12) { STAND.push({ x: 12, y, stand: 1 }); STAND.push({ x: 24, y: y + 5, stand: 1 }); }
+
+  const bg = document.createElement("canvas"); bg.width = W; bg.height = H;
+  (function () {
+    const x = bg.getContext("2d");
+    const R = (c, X, Y, w, h) => { x.fillStyle = c; x.fillRect(X, Y, w, h); };
+    R("#F1E6D2", 0, 0, W, 64);
+    for (let i = 8; i < W; i += 24) R("#E9DBC2", i, 0, 1, 46);
+    R("#8A5A35", 0, 46, W, 18); R("#A0703F", 0, 46, W, 2);
+    for (let i = 0; i < W; i += 16) R("#7A4D2D", i, 49, 1, 15);
+    // 아치형 스테인드글라스 창
+    const glass = ["#3F7CC0", "#E8742A", "#3FA796", "#E0B33A", "#B54C6A", "#6C8FD0"];
+    [14, 58, 312, 356].forEach((wx, k) => {
+      const w = 16, top = 8, bot = 42, ins = [5, 3, 2, 1, 1, 0];
+      for (let r = 0; r < 6; r++) R("#5B3A29", wx + ins[r] - 1, top + r, w - 2 * ins[r] + 2, 1);
+      R("#5B3A29", wx - 1, top + 6, w + 2, bot - top - 5);
+      for (let yy = top + 2; yy < bot; yy += 4) for (let xx = wx + 1; xx < wx + w - 1; xx += 4) {
+        const r = yy - top; const i0 = r < 6 ? ins[r] + 1 : 1;
+        const x0 = Math.max(xx, wx + i0), x1 = Math.min(xx + 4, wx + w - i0);
+        if (x1 > x0) R(glass[(k * 3 + yy + xx) % 6], x0, yy, x1 - x0, Math.min(4, bot - yy));
+      }
+      R("#5B3A29", wx + w / 2 - 1, top + 1, 2, bot - top - 1); R("#5B3A29", wx, top + 18, w, 1);
+      R("#F7EFE0", wx - 2, bot, w + 4, 2);
+    });
+    // 스크린
+    R("#3A2A1E", 102, 3, 180, 56); R("#123227", 104, 5, 176, 52); R("#183C2F", 104, 5, 176, 2);
+    // 강단
+    R("#C9A777", 0, 64, W, 18); R("#D8B989", 0, 64, W, 2); R("#8C6A40", 0, 80, W, 2);
+    R("#B48F5E", 150, 82, 84, 3);
+    R("#5B3A29", 182, 58, 20, 22); R("#7E5130", 184, 60, 16, 18); R("#6B4226", 180, 57, 24, 3);
+    R("#E0B33A", 191, 63, 2, 11); R("#E0B33A", 188, 66, 8, 2);
+    [[150, 66], [226, 66]].forEach(([fx, fy]) => {
+      R("#6B4226", fx + 2, fy + 8, 8, 6); R("#3E7B4E", fx + 1, fy + 3, 10, 6);
+      [[2, 2, "#E8742A"], [6, 0, "#F4F1E8"], [8, 3, "#E0507A"], [4, 4, "#E0B33A"]].forEach(([a, b, c]) => R(c, fx + a, fy + b, 3, 3));
+    });
+    // 나무 바닥
+    for (let y = 82; y < H; y += 6) { R((y / 6) % 2 ? "#C89B6A" : "#C29464", 0, y, W, 6); for (let s = ((y * 7) % 40); s < W; s += 40) R("#B2865A", s, y, 1, 6); }
+    // 가운데 통로 붉은 카펫
+    R("#8E2830", 184, 85, 16, H - 85); R("#A8323A", 186, 85, 12, H - 85);
+    for (let y = 90; y < H; y += 10) R("#B9454C", 190, y, 4, 2);
+    // 오른쪽 아래 나무 문
+    R("#5B3A29", 352, 190, 28, 26); R("#8A5A35", 354, 192, 24, 24); R("#76492A", 365, 192, 2, 24);
+    R("#E0B33A", 362, 204, 2, 2); R("#E0B33A", 368, 204, 2, 2);
+  })();
+
+  function pewBack(y) { const c = cx; c.fillStyle = "#6B4226"; c.fillRect(30, y - 10, 142, 3); c.fillRect(202, y - 10, 136, 3); c.fillStyle = "#83542F"; c.fillRect(30, y - 10, 142, 1); c.fillRect(202, y - 10, 136, 1); }
+  function pewFront(y) {
+    const c = cx; c.fillStyle = "#7A4C2C"; c.fillRect(30, y - 2, 142, 4); c.fillRect(202, y - 2, 136, 4);
+    c.fillStyle = "#93603A"; c.fillRect(30, y - 2, 142, 1); c.fillRect(202, y - 2, 136, 1);
+    c.fillStyle = "#5B3A29"; c.fillRect(30, y - 10, 2, 12); c.fillRect(170, y - 10, 2, 12); c.fillRect(202, y - 10, 2, 12); c.fillRect(336, y - 10, 2, 12);
+  }
+
+  // ── 캐릭터 그림 캐시 ─────────────────────────────
+  const sprC = new Map();
+  function spr(a, f) {
+    const k = a.cid + a.grade + f; let c = sprC.get(k);
+    if (!c) { c = document.createElement("canvas"); c.width = 16; c.height = 20; const x = c.getContext("2d"); L.paint(x, a.cid, 0, 0, 1, f, a.grade); sprC.set(k, c); }
+    return c;
+  }
+
+  // ── 상태 ─────────────────────────────────────────
+  let entries = [], st = {}, mode = +(localStorage.getItem("cy-live-stagemode") || 1) || 1;
+  if (Q.get("mode")) mode = +Q.get("mode") || 1;
+  const agents = new Map(); const spawnQ = [];
+  let ans = [], list = [], sel = -1, cardItem = null;
+  const T0 = Date.now();
+  const nameOf = a => st["cid:" + a.cid] === "hidep" ? "친구" : L.nick(a.name);
+  const stOf = e => { const s = st[L.itemKey(e)]; return s === "undo" ? "wait" : (s || "wait"); };
+
+  function seatFor(n) { if (n < SEATS.length) return SEATS[n]; return STAND[n - SEATS.length] || null; }
+  function addAgent(it, animate) {
+    const seat = seatFor(agents.size);
+    const a = { cid: it.cid, name: it.name, grade: it.grade, seat, state: "none" };
+    agents.set(it.cid, a);
+    if (!seat) return;
+    if (animate) { a.state = "wait"; spawnQ.push(a); }
+    else place(a);
+  }
+  function place(a) { a.x = a.seat.x; a.y = a.seat.y; a.state = a.seat.stand ? "stand" : "sit"; }
+  function walk(a) {
+    a.state = "walk"; a.x = 366; a.y = 212; a.born = performance.now();
+    a.path = a.seat.stand ? [[346, 212], [346, 90], [18, 90], [a.seat.x, 90], [a.seat.x, a.seat.y]] : [[346, 212], [346, a.seat.y], [a.seat.x, a.seat.y]];
+  }
+  setInterval(() => {
+    while (spawnQ.length > 24) place(spawnQ.shift());   // 한꺼번에 몰리면 바로 앉힌다
+    const a = spawnQ.shift(); if (a) walk(a);
+  }, 320);
+
+  async function recompute() {
+    st = DEMO ? demoSt : await L.modState(entries, KEY);
+    const intros = new Map();
+    entries.filter(e => e.kind === "intro" && e.cid).sort((a, b) => String(a.ts).localeCompare(String(b.ts))).forEach(e => {
+      const p = intros.get(e.cid); intros.set(e.cid, { cid: e.cid, name: String(e.name || "").slice(0, 8), grade: e.grade === "고" ? "고" : "중", first: p ? p.first : e.ts });
+    });
+    [...intros.values()].sort((a, b) => String(a.first).localeCompare(String(b.first))).forEach(it => {
+      const a = agents.get(it.cid);
+      if (!a) addAgent(it, Date.parse(it.first) > T0 - 20000);
+      else { a.name = it.name; a.grade = it.grade; }
+    });
+    const seen = new Set(); ans = [];
+    entries.forEach(e => { if (e.kind !== "ans" || !e.text) return; const k = L.itemKey(e); if (seen.has(k)) return; seen.add(k); ans.push(e); });
+    ans.sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+    render();
+  }
+
+  // ── 화면 글자 ─────────────────────────────────────
+  function el(tag, cls, text) { const d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; return d; }
+  function render() {
+    const part = PARTS[mode], p = partOf(part);
+    // 스크린
+    const s = $("scr"); s.innerHTML = "";
+    if (mode === 1) {
+      s.appendChild(el("div", "lb", C.when || ""));
+      s.appendChild(el("div", "tt", C.title || ""));
+      s.appendChild(el("div", "sub", "휴대폰으로 QR을 찍고 별명으로 입장하세요"));
+    } else if (part === "qa") {
+      s.appendChild(el("div", "lb", "질의응답"));
+      s.appendChild(el("div", "tt", "궁금한 것을 휴대폰으로 보내 주세요"));
+      s.appendChild(el("div", "sub", "휴대폰 화면의 '질문' 탭에서 보내요"));
+    } else {
+      s.appendChild(el("div", "lb", p.label + " 끝 질문"));
+      const tt = el("div", "tt", p.title); tt.style.fontSize = "32px"; tt.style.margin = "2px 0 6px"; s.appendChild(tt);
+      const ol = el("ol"); p.qs.forEach((q, i) => { const li = el("li"); li.appendChild(el("b", "", "Q" + (i + 1))); li.appendChild(document.createTextNode(q)); ol.appendChild(li); });
+      s.appendChild(ol);
+    }
+    // QR
+    const qr = $("qr"); qr.style.display = mode === 1 || smallQR ? "block" : "none"; qr.classList.toggle("small", mode !== 1);
+    $("qn").textContent = "지금 " + seatedCount() + "명 입장";
+    // 승인된 목록
+    const a = $("alist"); a.classList.toggle("on", mode !== 1 && showList);
+    list = mode === 1 ? [] : ans.filter(e => e.part === part && ["ok", "done"].includes(stOf(e)) && st["cid:" + e.cid] !== "hidep");
+    if (sel >= list.length) sel = list.length - 1;
+    a.innerHTML = "";
+    const h = el("h3", "", part === "qa" ? "받은 질문" : p.label + " 나눔"); h.appendChild(el("span", "", list.length + "개")); a.appendChild(h);
+    if (!list.length) a.appendChild(el("div", "empty", "진행자가 승인하면 여기에 쌓여요.\nEnter: 다음 · R: 무작위"));
+    const start = Math.max(0, Math.min(sel - 2, list.length - 7));
+    list.slice(start, start + 8).forEach((e, i) => {
+      const it = el("div", "it" + (stOf(e) === "done" ? " done" : "") + (start + i === sel ? " sel" : ""));
+      it.appendChild(el("div", "m", (e.q ? "Q" + e.q + " · " : "") + whoOf(e)));
+      it.appendChild(document.createTextNode(e.text)); a.appendChild(it);
+    });
+    bar();
+  }
+  function whoOf(e) { if (e.anon) return "익명"; const a = agents.get(e.cid); return a ? nameOf(a) + " · " + (a.grade === "고" ? "고" : "중") : L.nick(e.name); }
+  function seatedCount() { let n = 0; agents.forEach(a => { if (st["cid:" + a.cid] !== "hidep") n++; }); return n; }
+
+  let smallQR = true, showList = true, barT = 0; // 늦게 온 학생도 들어오게 작은 QR은 기본으로 켠다(Q로 끔)
+  function bar() {
+    const b = $("bar"); b.innerHTML = "";
+    const bd = el("span", "bd" + (DEMO ? " demo" : L.LIVE ? "" : " local"), DEMO ? "DEMO" : L.LIVE ? "LIVE" : "LOCAL"); b.appendChild(bd);
+    const md = el("span", "md", ["", "입장", "1부 끝", "2부 끝", "3부 끝", "질의응답"][mode]); b.appendChild(md);
+    const pend = ans.filter(e => stOf(e) === "wait" && st["cid:" + e.cid] !== "hidep").length;
+    const ok = ans.filter(e => ["ok", "done"].includes(stOf(e))).length;
+    [["입장", seatedCount()], ["승인", ok], ["대기", pend]].forEach(([k, v]) => { const s = el("span", "", k + " "); s.appendChild(el("b", "", v)); b.appendChild(s); });
+    if (L.LIVE && !DEMO && !KEY) b.appendChild(el("span", "warn", "열쇠 없음: 이 PC에서 한 승인만 반영"));
+    if (window.__liveNet === "err") b.appendChild(el("span", "warn", "연결 확인 중…"));
+    b.appendChild(el("span", "ks", "1–5 화면 · Enter 다음 · ←→ 이동 · R 무작위 · Esc 닫기 · L 목록 · Q/C QR · F 전체화면"));
+  }
+  function wake() { $("bar").classList.remove("hide"); document.body.classList.add("mouse"); clearTimeout(barT); barT = setTimeout(() => { $("bar").classList.add("hide"); document.body.classList.remove("mouse"); }, 4000); }
+  addEventListener("mousemove", wake); wake();
+
+  function toast(t) { const d = $("toast"); d.textContent = t; d.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => d.classList.remove("on"), 1800); }
+
+  // ── 크게 보기 ─────────────────────────────────────
+  function open(i) {
+    if (!list.length) { toast("승인된 답이 아직 없어요"); return; }
+    sel = Math.max(0, Math.min(i, list.length - 1)); const e = list[sel]; cardItem = e;
+    const p = partOf(e.part);
+    $("cq").innerHTML = "";
+    if (e.q && p.qs[e.q - 1]) { $("cq").appendChild(el("b", "", "Q" + e.q)); $("cq").appendChild(document.createTextNode(p.qs[e.q - 1])); }
+    else $("cq").textContent = e.part === "qa" ? "질문" : p.label;
+    $("ct").textContent = e.text;
+    $("cw").textContent = whoOf(e) === "익명" ? "익명" : whoOf(e).replace(" · 중", " · 중학생").replace(" · 고", " · 고등학생");
+    const a = agents.get(e.cid);
+    L.draw($("cc"), e.anon ? "anon-" + e.ts : e.cid, 12, 0, a ? a.grade : e.grade);
+    $("card").classList.add("on");
+    if (stOf(e) !== "done") markDone(e);
+    render();
+  }
+  function close() { $("card").classList.remove("on"); cardItem = null; }
+  async function markDone(e) {
+    const k = L.itemKey(e);
+    if (DEMO) { demoSt[k] = "done"; return; }
+    try { await L.moderate(KEY, k, "done"); } catch (x) {}
+    recompute();
+  }
+
+  addEventListener("keydown", ev => {
+    wake();
+    const k = ev.key;
+    if (k >= "1" && k <= "5") { mode = +k; try { localStorage.setItem("cy-live-stagemode", mode); } catch (e) {} sel = -1; close(); render(); return; }
+    if (k === "Enter" || k === " ") { ev.preventDefault(); const i = list.findIndex(e => stOf(e) !== "done"); if (i < 0) { toast("새로 승인된 답이 없어요"); return; } open(i); return; }
+    if (k === "ArrowRight" || k === "ArrowDown") { open(sel + 1); return; }
+    if (k === "ArrowLeft" || k === "ArrowUp") { open(Math.max(0, sel - 1)); return; }
+    if (k === "Escape") { close(); $("qrfull").classList.remove("on"); return; }
+    if (k === "r" || k === "R") { const fresh = list.map((e, i) => i).filter(i => stOf(list[i]) !== "done"); const pool = fresh.length ? fresh : list.map((e, i) => i); if (!pool.length) { toast("승인된 답이 아직 없어요"); return; } open(pool[Math.floor(Math.random() * pool.length)]); return; }
+    if (k === "c" || k === "C") { $("qrfull").classList.toggle("on"); return; }
+    if (k === "q" || k === "Q") { smallQR = !smallQR; render(); return; }
+    if (k === "l" || k === "L") { showList = !showList; render(); return; }
+    if (k === "f" || k === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); return; }
+  });
+
+  // ── QR ───────────────────────────────────────────
+  $("qurl").textContent = $("qurl2").textContent = C.joinLink.replace(/^https?:\/\//, "");
+  function qr(id, size) { try { new QRCode($(id), { text: C.joinLink, width: size, height: size, colorDark: "#10241C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M }); } catch (e) { $(id).textContent = C.joinLink; } }
+  qr("qr1", 300); qr("qr2", 620);
+
+  // ── 그리기 ───────────────────────────────────────
+  const cv = $("cv"), cx = cv.getContext("2d"); cx.imageSmoothingEnabled = false;
+  const ov = $("ov"), ox = ov.getContext("2d");
+  let last = performance.now();
+  function step(t) {
+    const dt = Math.min(0.1, (t - last) / 1000); last = t;
+    agents.forEach(a => {
+      if (a.state !== "walk") return;
+      let d = 46 * dt;
+      while (d > 0 && a.path.length) {
+        const [tx, ty] = a.path[0], dx = tx - a.x, dy = ty - a.y, len = Math.hypot(dx, dy);
+        if (len <= d) { a.x = tx; a.y = ty; a.path.shift(); d -= len; } else { a.x += dx / len * d; a.y += dy / len * d; d = 0; }
+      }
+      if (!a.path.length) place(a);
+    });
+    cx.drawImage(bg, 0, 0);
+    const walkers = []; const rows = ROWS.map(() => []);
+    agents.forEach(a => { if (a.state === "sit") rows[a.seat.r].push(a); else if (a.state === "walk" || a.state === "stand") walkers.push(a); });
+    walkers.sort((a, b) => a.y - b.y);
+    let wi = 0;
+    const drawW = lim => { while (wi < walkers.length && walkers[wi].y <= lim) { const a = walkers[wi++]; const f = a.state === "walk" ? 1 + (Math.floor(t / 160) % 2) : 0; cx.drawImage(spr(a, f), Math.round(a.x - 8), Math.round(a.y - 20)); } };
+    drawW(ROWS[0] - 12);
+    ROWS.forEach((y, r) => {
+      pewBack(y);
+      rows[r].sort((a, b) => a.x - b.x).forEach(a => cx.drawImage(spr(a, 0), 0, 0, 16, 14, a.x - 8, y - 15, 16, 14));
+      pewFront(y);
+      drawW(y + 0.5);
+    });
+    drawW(1e9);
+    overlay(t);
+    requestAnimationFrame(step);
+  }
+
+  // 글씨·말풍선은 고해상도 덧칠 캔버스에
+  function rr(x, y, w, h, r) { ox.beginPath(); ox.moveTo(x + r, y); ox.arcTo(x + w, y, x + w, y + h, r); ox.arcTo(x + w, y + h, x, y + h, r); ox.arcTo(x, y + h, x, y, r); ox.arcTo(x, y, x + w, y, r); ox.closePath(); }
+  function tag(text, x, y, bgc, fg) {
+    ox.font = "700 22px 'Noto Sans KR', sans-serif"; const w = ox.measureText(text).width + 18;
+    ox.fillStyle = bgc; rr(x - w / 2, y - 30, w, 32, 8); ox.fill(); ox.fillStyle = fg; ox.textAlign = "center"; ox.textBaseline = "middle"; ox.fillText(text, x, y - 14);
+  }
+  function overlay(t) {
+    ox.clearRect(0, 0, 1920, 1080);
+    const part = PARTS[mode];
+    // 승인된 답이 있는 사람 머리 위 말풍선
+    if (mode !== 1) {
+      const has = new Set(ans.filter(e => e.part === part && ["ok", "done"].includes(stOf(e)) && !e.anon).map(e => e.cid));
+      agents.forEach(a => {
+        if (!has.has(a.cid) || a.state !== "sit") return;
+        const x = a.x * S, y = (a.y - 15) * S;
+        ox.fillStyle = "#FFFFFF"; rr(x - 2, y - 30, 40, 26, 8); ox.fill();
+        ox.beginPath(); ox.moveTo(x + 4, y - 5); ox.lineTo(x + 2, y + 4); ox.lineTo(x + 14, y - 5); ox.fill();
+        ox.fillStyle = "#E8742A"; [8, 18, 28].forEach(dx => ox.fillRect(x - 2 + dx - 2, y - 19, 5, 5));
+      });
+    }
+    // 크게 보는 사람 표시
+    if (cardItem && !cardItem.anon) {
+      const a = agents.get(cardItem.cid);
+      if (a && a.x != null) { const b = Math.sin(t / 180) * 6; ox.fillStyle = "#E8742A"; ox.beginPath(); const x = a.x * S, y = (a.y - 18) * S - 30 + b; ox.moveTo(x - 16, y - 20); ox.lineTo(x + 16, y - 20); ox.lineTo(x, y); ox.fill(); }
+    }
+    // 걸어 들어오는 사람: 뿅 + 별명
+    agents.forEach(a => {
+      if (a.state !== "walk") return;
+      const age = (t - a.born) / 1000;
+      if (age < 0.5) {
+        ox.fillStyle = "#FFE27A"; const r = 12 + age * 60;
+        for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; ox.fillRect(366 * S + Math.cos(an) * r - 5, 200 * S + Math.sin(an) * r - 5, 10, 10); }
+        ox.font = "16px 'Press Start 2P', monospace"; ox.fillStyle = "#FFFFFF"; ox.textAlign = "center"; ox.fillText("뿅!", 366 * S, 186 * S);
+      }
+      tag(nameOf(a), a.x * S, (a.y - 21) * S, "rgba(16,36,28,.88)", "#FFFFFF");
+    });
+  }
+
+  // ── 데모 ─────────────────────────────────────────
+  const demoSt = {};
+  if (DEMO) {
+    const NM = ["별빛", "하늘콩", "민트초코", "새벽이슬", "주니", "도토리", "햇살", "꿈나무", "은하수", "라온", "다온", "봄비", "솔이", "나래", "해밀", "한결", "마루", "가람", "시온", "예찬", "구름", "단비", "새싹", "보리", "초코칩", "푸른숲", "윤슬", "온유", "소망", "기쁨"];
+    const r = L.rng(7), now = Date.now();
+    const N = +(Q.get("n") || 150);
+    for (let i = 0; i < N; i++) entries.push({ kind: "intro", cid: "d" + i, name: NM[i % NM.length] + (i >= NM.length ? Math.floor(i / NM.length) + 1 : ""), grade: r() < 0.55 ? "중" : "고", ts: new Date(now - 600000 + i * 1000).toISOString() });
+    const TX = {
+      p1: ["공부는 잘했는데 늘 불안했어요", "성적이 오르면 잠깐 좋고 금방 허전했어요", "남이랑 비교하느라 지쳤던 것 같아요", "교회는 다녔지만 마음은 멀었어요", "그때 버틴 시간이 지금 끈기가 됐어요", "친구들한테 인정받는 게 제일 중요했어요"],
+      p2: ["가족이 아팠을 때 정말 힘들었어요", "처음엔 화가 났고 아무것도 하기 싫었어요", "기도하다가 혼자가 아니라는 걸 알았어요", "전학 가서 적응이 너무 어려웠어요", "울면서 기도한 날이 기억나요", "작은 것에 감사하게 됐어요"],
+      p3: ["누군가를 살리는 공부요", "사람은 왜 아플까 하는 질문", "기후 문제를 오래 붙잡고 싶어요", "아직 모르겠지만 찾아보고 싶어요", "시험 기간에도 먼저 기도하는 공부", "책상 위에 성경을 다시 올려 둘래요"],
+      qa: ["의사과학자가 되려면 어떤 과목이 제일 중요해요?", "사고 났을 때 하나님이 원망스럽지 않으셨어요?", "공부가 하기 싫을 때는 어떻게 하세요?", "꿈이 아직 없는데 괜찮을까요?", "의사랑 과학자 중에 뭐가 더 재밌어요?"]
+    };
+    let j = 0;
+    Object.keys(TX).forEach(p => TX[p].forEach((text, i) => {
+      const c = "d" + ((j * 37) % N); j++;
+      const e = { kind: "ans", cid: c, name: "", part: p, q: p === "qa" ? 0 : (i % 3) + 1, text, anon: i === 3, ts: new Date(now - 300000 + j * 2000).toISOString() };
+      entries.push(e); if (i < 5) demoSt[L.itemKey(e)] = i < 1 ? "done" : "ok";
+    }));
+    recompute();
+    // 몇 명씩 새로 들어오는 모습
+    let k = N;
+    setInterval(() => { if (k > N + 30) return; entries.push({ kind: "intro", cid: "d" + k, name: NM[k % NM.length] + "★", grade: k % 2 ? "중" : "고", ts: new Date().toISOString() }); k++; recompute(); }, 1500);
+    if (Q.has("card")) setTimeout(() => open(1), 400);
+    if (Q.has("qrfull")) $("qrfull").classList.add("on");
+  } else {
+    L.listen(all => { entries = all; recompute(); }, C.pollMs);
+    addEventListener("storage", e => { if (e.key === L.MOD_LS) recompute(); });
+    setInterval(recompute, 5000);
+  }
+  render();
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

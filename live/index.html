@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>입장하기 · 공부가 예배가 될 때</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root { --g:#1F4E3D; --g2:#2E6B54; --o:#E8742A; --cream:#FFF8EC; --ink:#1E2A24; --mut:#6B7A72; --line:#E4DCCB; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--cream); color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; }
+  body { min-height:100vh; padding-bottom:env(safe-area-inset-bottom); }
+  .wrap { max-width:460px; margin:0 auto; padding:0 18px 40px; }
+  header { text-align:center; padding:18px 0 6px; }
+  #facade { width:100%; max-width:360px; image-rendering:pixelated; display:block; margin:0 auto; border-radius:10px; }
+  h1 { font-size:20px; line-height:1.35; margin:14px 0 4px; font-weight:900; color:var(--g); word-break:keep-all; }
+  .when { font-size:13px; color:var(--mut); margin:0; }
+  .px { font-family:"Press Start 2P",monospace; letter-spacing:.5px; }
+  section { display:none; }
+  section.on { display:block; }
+  .card { background:#fff; border:2px solid var(--line); border-radius:14px; padding:18px; margin-top:16px; }
+  label.t { display:block; font-weight:700; font-size:15px; margin:0 0 8px; }
+  input[type=text], textarea { width:100%; font:inherit; font-size:17px; padding:12px 14px; border:2px solid var(--line); border-radius:10px; background:#FFFDF8; color:var(--ink); }
+  input[type=text]:focus, textarea:focus { outline:none; border-color:var(--g2); }
+  textarea { min-height:110px; resize:vertical; line-height:1.5; }
+  .hint { font-size:12.5px; color:var(--mut); margin:6px 0 0; line-height:1.5; }
+  .chips { display:flex; gap:10px; }
+  .chip { flex:1; font:inherit; font-size:17px; font-weight:700; padding:12px 0; border-radius:10px; border:2px solid var(--line); background:#FFFDF8; color:var(--ink); cursor:pointer; }
+  .chip.on { background:var(--g); border-color:var(--g); color:#fff; }
+  .row { display:flex; gap:16px; align-items:center; }
+  .prev { width:96px; height:120px; flex:none; background:linear-gradient(#F3E9D6,#EADBC0); border-radius:10px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px; }
+  .prev canvas { image-rendering:pixelated; }
+  .btn { display:block; width:100%; font:inherit; font-size:18px; font-weight:900; padding:15px; border:0; border-radius:12px; background:var(--o); color:#fff; cursor:pointer; margin-top:16px; box-shadow:0 4px 0 #B95A1E; }
+  .btn:active { transform:translateY(2px); box-shadow:0 2px 0 #B95A1E; }
+  .btn:disabled { background:#C9C1B3; box-shadow:0 4px 0 #A59D90; }
+  .btn.sub { background:#fff; color:var(--g); border:2px solid var(--g); box-shadow:none; font-size:15px; padding:11px; }
+  .agree { font-size:12.5px; color:var(--mut); line-height:1.6; background:#F6EFE1; border-radius:10px; padding:12px 14px; margin-top:14px; }
+  .agree b { color:var(--ink); }
+  /* 입장 장면 */
+  #enter { text-align:center; }
+  #door { width:100%; max-width:360px; image-rendering:pixelated; margin:22px auto 0; display:block; border-radius:10px; }
+  .welcome { font-size:20px; font-weight:900; color:var(--g); margin:16px 0 0; min-height:30px; }
+  /* 방 */
+  .me { display:flex; gap:14px; align-items:center; }
+  .me canvas { image-rendering:pixelated; background:linear-gradient(#F3E9D6,#EADBC0); border-radius:10px; padding:4px 8px 2px; }
+  .me .nm { font-size:20px; font-weight:900; }
+  .me .gr { font-size:13px; color:var(--mut); margin-top:2px; }
+  .tabs { display:flex; gap:6px; margin-top:18px; }
+  .tab { flex:1; font:inherit; font-size:15px; font-weight:700; padding:10px 0; border-radius:10px 10px 0 0; border:2px solid var(--line); border-bottom:0; background:#F6EFE1; color:var(--mut); cursor:pointer; }
+  .tab.on { background:#fff; color:var(--g); border-color:var(--g); }
+  .pane { background:#fff; border:2px solid var(--g); border-radius:0 0 14px 14px; padding:16px; }
+  .ptitle { font-weight:900; color:var(--g); font-size:16px; margin:0 0 10px; word-break:keep-all; }
+  .qbtn { display:block; width:100%; text-align:left; font:inherit; font-size:15px; line-height:1.45; padding:11px 12px; margin:0 0 8px; border:2px solid var(--line); border-radius:10px; background:#FFFDF8; color:var(--ink); cursor:pointer; word-break:keep-all; }
+  .qbtn b { color:var(--o); margin-right:6px; }
+  .qbtn.on { border-color:var(--o); background:#FFF1E6; }
+  .cnt { text-align:right; font-size:12px; color:var(--mut); margin-top:4px; }
+  .anon { display:flex; gap:8px; align-items:center; font-size:14px; margin-top:10px; }
+  .anon input { width:20px; height:20px; accent-color:var(--g); }
+  .mine h3 { font-size:15px; margin:22px 0 8px; }
+  .mine .it { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:14px; line-height:1.5; }
+  .mine .it small { color:var(--mut); display:block; margin-bottom:2px; }
+  .foot { display:flex; gap:10px; margin-top:10px; }
+  .foot .btn { margin-top:8px; }
+  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:12px 18px; border-radius:10px; font-size:14px; opacity:0; transition:.25s; pointer-events:none; max-width:90vw; text-align:center; z-index:9; }
+  #toast.on { opacity:1; transform:translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <canvas id="facade" width="180" height="96"></canvas>
+    <h1 id="ttl"></h1>
+    <p class="when" id="when"></p>
+  </header>
+
+  <!-- 1. 체크인 -->
+  <section id="checkin">
+    <div class="card">
+      <div class="row">
+        <div class="prev"><canvas id="pv"></canvas></div>
+        <div style="flex:1">
+          <label class="t" for="nm">별명</label>
+          <input type="text" id="nm" maxlength="8" placeholder="예: 별빛, 민트초코" autocomplete="off">
+          <p class="hint">진짜 이름 말고 별명으로 (8자까지)</p>
+        </div>
+      </div>
+      <label class="t" style="margin-top:16px">나는</label>
+      <div class="chips">
+        <button class="chip" data-g="중">중학생</button>
+        <button class="chip" data-g="고">고등학생</button>
+      </div>
+      <div class="agree">
+        <b>이렇게 쓰여요</b><br>
+        · 별명과 캐릭터가 앞 화면 예배당에 앉아요.<br>
+        · 보낸 답은 <b>진행자가 고른 것만</b> 화면에 나와요.<br>
+        · 이 강의는 <b>촬영</b>되니 이름·학교·연락처는 쓰지 마세요.<br>
+        · 보낸 글은 12시간 뒤 서버에서 지워져요.
+      </div>
+      <button class="btn" id="bIn" disabled>입장하기</button>
+    </div>
+  </section>
+
+  <!-- 2. 입장 장면 -->
+  <section id="enter">
+    <canvas id="door" width="180" height="110"></canvas>
+    <p class="welcome" id="wel"></p>
+  </section>
+
+  <!-- 3. 내 자리 -->
+  <section id="room">
+    <div class="card me">
+      <canvas id="mc"></canvas>
+      <div>
+        <div class="nm" id="mnm"></div>
+        <div class="gr" id="mgr"></div>
+      </div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="pane">
+      <p class="ptitle" id="ptitle"></p>
+      <div id="qs"></div>
+      <textarea id="tx" maxlength="100" placeholder="여기에 써 주세요 (100자까지)"></textarea>
+      <div class="cnt"><span id="cn">0</span>/100</div>
+      <label class="anon"><input type="checkbox" id="an"> 화면에 별명 대신 '익명'으로</label>
+      <button class="btn" id="bSend">보내기</button>
+    </div>
+    <div class="mine">
+      <h3>내가 보낸 것</h3>
+      <div id="mine"><p class="hint">아직 없어요.</p></div>
+    </div>
+    <div class="foot">
+      <button class="btn sub" id="bEdit">별명 바꾸기</button>
+    </div>
+  </section>
+</div>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="live.js"></script>
+<script>
+(function () {
+  const L = window.CLive, C = L.CFG;
+  const TOP = C.ntfyTopic || "local";
+  const ME_KEY = "cy-live-me:" + TOP, MINE_KEY = "cy-live-mine:" + TOP;
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const $ = id => document.getElementById(id);
+  if (new URLSearchParams(location.search).has("reset")) { [ME_KEY, MINE_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); }
+
+  $("ttl").textContent = C.title || "";
+  $("when").textContent = C.when || "";
+  function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+  function show(id) { ["checkin", "enter", "room"].forEach(s => $(s).classList.toggle("on", s === id)); window.scrollTo(0, 0); }
+
+  // ── 픽셀 예배당 앞모습 ───────────────────────────────
+  function px(ctx, c, x, y, w, h) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
+  function church(ctx, W, H, doorOpen) {
+    // 하늘(늦은 오후)
+    const sky = ["#F7D9A8", "#F5CB96", "#F2BC86", "#EEAD7A"];
+    for (let i = 0; i < 4; i++) px(ctx, sky[i], 0, i * (H / 4), W, H / 4 + 1);
+    px(ctx, "#8DB37A", 0, H - 12, W, 12); px(ctx, "#7AA068", 0, H - 12, W, 2);
+    const cx = W / 2;
+    // 종탑
+    px(ctx, "#F4EBDD", cx - 10, 14, 20, H - 26); px(ctx, "#E3D5C0", cx + 8, 14, 2, H - 26);
+    for (let r = 0; r < 6; r++) px(ctx, "#B9573B", cx - 2 - r * 2, 9 + r, 4 + r * 4, 1);
+    px(ctx, "#1F4E3D", cx - 1, 0, 2, 9); px(ctx, "#1F4E3D", cx - 4, 2, 8, 2);
+    px(ctx, "#5B3A29", cx - 4, 20, 8, 9); px(ctx, "#E8B04A", cx - 2, 23, 4, 4);
+    // 본당
+    const bx = cx - 52, bw = 104, by = 40;
+    px(ctx, "#FBF4E8", bx, by, bw, H - 12 - by); px(ctx, "#E6D9C4", bx, by, bw, 2); px(ctx, "#E6D9C4", bx + bw - 3, by, 3, H - 12 - by);
+    for (let i = 0; i <= 56; i++) { const hgt = Math.max(0, 12 - Math.abs(i - 28) * 12 / 28); px(ctx, "#C0603F", bx - 4 + i * 2, by - hgt, 2, hgt + 1); }
+    px(ctx, "#A44E33", bx - 4, by, bw + 8, 2);
+    // 스테인드글라스 창
+    const glass = ["#3F7CC0", "#E8742A", "#3FA796", "#E0B33A", "#B54C6A"];
+    [bx + 12, bx + 30, bx + bw - 40, bx + bw - 22].forEach((wx, k) => {
+      px(ctx, "#5B3A29", wx - 1, by + 9, 12, 22);
+      for (let yy = 0; yy < 4; yy++) for (let xx = 0; xx < 2; xx++) px(ctx, glass[(k + yy + xx) % 5], wx + xx * 5, by + 12 + yy * 4, 5, 4);
+      px(ctx, "#5B3A29", wx + 4, by + 10, 2, 20); px(ctx, "#5B3A29", wx, by + 10, 10, 2);
+    });
+    // 문
+    const dw = 22, dh = 30, dx = cx - dw / 2, dy = H - 12 - dh;
+    px(ctx, "#6B4226", dx - 2, dy - 4, dw + 4, dh + 4);
+    if (doorOpen) { px(ctx, "#FFE6A8", dx, dy, dw, dh); px(ctx, "#F8D27F", dx + 2, dy + 2, dw - 4, dh - 2); }
+    else { px(ctx, "#8A5A35", dx, dy, dw, dh); px(ctx, "#76492A", dx + dw / 2 - 1, dy, 2, dh); px(ctx, "#E8B04A", dx + dw / 2 - 4, dy + 15, 2, 2); px(ctx, "#E8B04A", dx + dw / 2 + 2, dy + 15, 2, 2); }
+    px(ctx, "#D9CDB8", dx - 6, H - 12, dw + 12, 2);
+    return { dx, dy, dw, dh };
+  }
+  (function () { const c = $("facade"), x = c.getContext("2d"); x.imageSmoothingEnabled = false; church(x, c.width, c.height, false); })();
+
+  // ── 체크인 ───────────────────────────────────────
+  let grade = "", me = get(ME_KEY, null);
+  const cid = L.myId();
+  function pv() { L.draw($("pv"), cid, 5, 0, grade || "중"); }
+  function valid() { const n = $("nm").value.trim(); $("bIn").disabled = !(n.length >= 1 && grade); }
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    grade = b.dataset.g; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); pv(); valid();
+  });
+  $("nm").oninput = valid;
+  pv();
+
+  $("bIn").onclick = async () => {
+    const name = $("nm").value.trim().slice(0, 8);
+    if (L.isBad(name)) { toast("다른 별명으로 써 주세요"); return; }
+    $("bIn").disabled = true; $("bIn").textContent = "들어가는 중…";
+    try {
+      await L.submit({ kind: "intro", cid, name, grade });
+      me = { cid, name, grade }; set(ME_KEY, me);
+      enter();
+    } catch (e) { toast("연결이 약해요. 한 번 더 눌러 주세요"); }
+    $("bIn").textContent = "입장하기"; valid();
+  };
+
+  // ── 입장 장면: 문 앞까지 걸어가서 '뿅' ─────────────────
+  function enter() {
+    show("enter"); $("wel").textContent = "";
+    const c = $("door"), ctx = c.getContext("2d"); ctx.imageSmoothingEnabled = false;
+    const W = c.width, H = c.height;
+    const t0 = performance.now();
+    const ground = H - 12;
+    (function frame(t) {
+      const s = (t - t0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      const d = church(ctx, W, H, s > 1.6);
+      const tx = d.dx + d.dw / 2 - 8;
+      const x = Math.min(tx, -16 + s * 60);
+      if (s < 2.0) L.paint(ctx, cid, Math.round(x), ground - 20, 1, x < tx ? 1 + (Math.floor(s * 8) % 2) : 0, me.grade);
+      if (s > 2.0 && s < 2.6) { ctx.fillStyle = "#FFFFFF"; ctx.font = "8px 'Press Start 2P', monospace"; ctx.fillText("뿅!", tx + 2, d.dy - 4); }
+      if (s > 2.2 && !$("wel").textContent) $("wel").textContent = me.name + " 님, 환영해요!";
+      if (s < 3.4) requestAnimationFrame(frame); else room();
+    })(t0);
+  }
+
+  // ── 내 자리 ──────────────────────────────────────
+  const parts = C.parts || [];
+  let cur = parts[0] ? parts[0].part : "qa", qi = 0, lastSend = 0;
+  function room() {
+    show("room");
+    L.draw($("mc"), cid, 4, 0, me.grade);
+    $("mnm").textContent = me.name;
+    $("mgr").textContent = (me.grade === "고" ? "고등학생" : "중학생") + " · 앞 화면 예배당에 앉았어요";
+    $("tabs").innerHTML = "";
+    parts.forEach(p => {
+      const b = document.createElement("button"); b.className = "tab"; b.textContent = p.label; b.dataset.p = p.part;
+      b.onclick = () => { cur = p.part; qi = 0; pane(); }; $("tabs").appendChild(b);
+    });
+    pane(); mine();
+  }
+  function pane() {
+    const p = parts.find(x => x.part === cur) || { qs: [] };
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.p === cur));
+    $("ptitle").textContent = p.part === "qa" ? "강사에게 묻고 싶은 것을 보내 주세요" : p.label + " · " + p.title;
+    $("qs").innerHTML = "";
+    if (p.qs.length) {
+      if (!qi) qi = 1;
+      p.qs.forEach((q, i) => {
+        const b = document.createElement("button"); b.className = "qbtn" + (qi === i + 1 ? " on" : "");
+        b.innerHTML = "<b>Q" + (i + 1) + "</b>"; b.appendChild(document.createTextNode(q));
+        b.onclick = () => { qi = i + 1; pane(); $("tx").focus(); }; $("qs").appendChild(b);
+      });
+      $("tx").placeholder = "Q" + qi + "에 대한 내 생각 (100자까지)";
+    } else { qi = 0; $("tx").placeholder = "궁금한 것을 써 주세요 (100자까지)"; }
+  }
+  $("tx").oninput = () => { $("cn").textContent = $("tx").value.length; };
+  $("bSend").onclick = async () => {
+    const text = $("tx").value.trim().slice(0, 100);
+    if (!text) { toast("내용을 써 주세요"); return; }
+    const wait = 10 - Math.floor((Date.now() - lastSend) / 1000);
+    if (wait > 0) { toast(wait + "초 뒤에 다시 보낼 수 있어요"); return; }
+    $("bSend").disabled = true; $("bSend").textContent = "보내는 중…";
+    const e = { kind: "ans", cid, name: me.name, grade: me.grade, part: cur, q: qi, text, anon: $("an").checked };
+    try {
+      await L.submit(e); lastSend = Date.now();
+      const m = get(MINE_KEY, []); m.unshift({ part: cur, q: qi, text, ts: e.ts }); set(MINE_KEY, m.slice(0, 30));
+      $("tx").value = ""; $("cn").textContent = "0"; mine();
+      toast("보냈어요! 진행자가 고르면 화면에 나와요");
+    } catch (x) { toast("연결이 약해요. 한 번 더 눌러 주세요"); }
+    $("bSend").disabled = false; $("bSend").textContent = "보내기";
+  };
+  function mine() {
+    const m = get(MINE_KEY, []), el = $("mine");
+    if (!m.length) { el.innerHTML = '<p class="hint">아직 없어요.</p>'; return; }
+    el.innerHTML = "";
+    m.forEach(x => {
+      const p = parts.find(y => y.part === x.part) || {};
+      const d = document.createElement("div"); d.className = "it";
+      const s = document.createElement("small"); s.textContent = (p.label || "") + (x.q ? " · Q" + x.q : "") + " · " + new Date(x.ts).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+      d.appendChild(s); d.appendChild(document.createTextNode(x.text)); el.appendChild(d);
+    });
+  }
+  $("bEdit").onclick = () => { $("nm").value = me.name; grade = me.grade; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.g === grade)); pv(); valid(); show("checkin"); };
+
+  if (me && me.cid === cid) room(); else show("checkin");
+})();
+</script>
+</body>
+</html>
