@@ -14,6 +14,12 @@
   if (BASE_Q) CFG.joinLink += (CFG.joinLink.indexOf("?") < 0 ? "?" : "&") + "ntfybase=" + encodeURIComponent(BASE_Q);
   const LIVE = !!CFG.ntfyTopic;
   const NTFY_URL = NTFY_BASE + "/" + (CFG.ntfyTopic || "");
+  // 1순위 중계(cy-live Worker). ntfy.sh는 IP 하나당 60건·5초에 1건이라 교회 와이파이 한 IP에 학생이 몰리면 막힌다(12-11 실측).
+  // 휴대폰은 1순위로 보내고 실패하면 ntfy로, 무대·진행자는 둘 다 읽어 합친다. relayUrl이 비면 ntfy만 쓴다.
+  const RELAY_Q = Q.get("relay");
+  const RELAY_BASE = RELAY_Q && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(RELAY_Q) ? RELAY_Q : (CFG.relayUrl || "").replace(/\/$/, "");
+  if (RELAY_Q && RELAY_BASE === RELAY_Q) CFG.joinLink += (CFG.joinLink.indexOf("?") < 0 ? "?" : "&") + "relay=" + encodeURIComponent(RELAY_Q);
+  const RELAY_URL = LIVE && RELAY_BASE && !Q.has("noRelay") ? RELAY_BASE + "/" + CFG.ntfyTopic : "";
   const LS_KEY = "cy-live-entries:" + (CFG.ntfyTopic || "local");
 
   // ── 결정적 난수 ─────────────────────────────────────────
@@ -106,15 +112,18 @@
     if (!LIVE) { localAdd(entry); return true; }
     const bytes = new TextEncoder().encode(JSON.stringify(entry)); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
     const body = "CY1:" + btoa(bin);
-    // 붐빌 때(429)·끊길 때를 대비해 4번까지 다시 보낸다
+    // 1순위 중계 3번 → 안 되면 ntfy 4번. 붐빌 때(429)·끊길 때를 대비해 간격을 두고 다시 보낸다
     let last;
-    for (let i = 0; i < 4; i++) {
-      if (i) await new Promise(r => setTimeout(r, 800 * Math.pow(2, i - 1) + Math.random() * 400));
-      const ac = typeof AbortController !== "undefined" ? new AbortController() : null; const to = ac ? setTimeout(() => ac.abort(), 8000) : 0;
-      try { const r = await fetch(NTFY_URL, { method: "POST", body, signal: ac ? ac.signal : undefined }); clearTimeout(to); if (r.ok) return true; last = new Error("ntfy " + r.status); if (r.status < 500 && r.status !== 429) break; }
-      catch (x) { clearTimeout(to); last = x; }
+    const targets = RELAY_URL ? [[RELAY_URL, 3], [NTFY_URL, 4]] : [[NTFY_URL, 4]];
+    for (const [u, tries] of targets) {
+      for (let i = 0; i < tries; i++) {
+        if (i) await new Promise(r => setTimeout(r, 800 * Math.pow(2, i - 1) + Math.random() * 400));
+        const ac = typeof AbortController !== "undefined" ? new AbortController() : null; const to = ac ? setTimeout(() => ac.abort(), 8000) : 0;
+        try { const r = await fetch(u, { method: "POST", body, signal: ac ? ac.signal : undefined }); clearTimeout(to); if (r.ok) return true; last = new Error("relay " + r.status); if (r.status < 500 && r.status !== 429) break; }
+        catch (x) { clearTimeout(to); last = x; }
+      }
     }
-    throw last || new Error("ntfy");
+    throw last || new Error("relay");
   }
 
   function fromNtfy(m) {
@@ -126,17 +135,40 @@
   // 새 항목이 생길 때마다 onAll(전체 목록)을 부른다
   function listen(onAll, pollMs) {
     if (!LIVE) { const go = () => onAll(localAll()); go(); setInterval(go, pollMs || 4000); window.addEventListener("storage", e => { if (e.key === LS_KEY) go(); }); return; }
+    // 두 중계에서 같은 글이 와도 한 번만: 글 내용으로 열쇠를 만든다
     const seen = new Map(); let lastId = "all", es = null;
-    const add = m => { const e = fromNtfy(m); if (e && !seen.has(e._id)) { seen.set(e._id, e); lastId = e._id; return true; } return false; };
+    const dk = e => [e.kind, e.cid, e.target, e.act, e.ts, e.h].join("|");
+    const addE = e => { const k = dk(e); if (seen.has(k)) return false; seen.set(k, e); return true; };
+    const add = m => { const e = fromNtfy(m); if (!e) return false; lastId = e._id; return addE(e); };
     const emit = () => onAll([...seen.values()]);
+    const net = { relay: RELAY_URL ? "wait" : "off", ntfy: "wait" };
+    // 하나라도 되면 "ok", 쓰는 중계가 모두 안 되면 "err"
+    const setNet = (k, v) => { net[k] = v; window.__liveNets = net; const act = Object.values(net).filter(x => x !== "off"); window.__liveNet = act.includes("ok") ? "ok" : act.every(x => x === "err") ? "err" : window.__liveNet; };
+    if (RELAY_URL) {
+      let rLast = "all", busy = false;
+      const rtick = async () => {
+        if (busy) return; busy = true;
+        try {
+          const txt = await (await fetch(RELAY_URL + "/json?poll=1&since=" + rLast, { cache: "no-store" })).text();
+          let ch = false;
+          txt.split("\n").forEach(l => { if (!l.trim()) return; try { const m = JSON.parse(l); const e = fromNtfy(m); if (!e) return; rLast = m.id; if (addE(e)) ch = true; } catch (x) {} });
+          if (ch) emit(); setNet("relay", "ok");
+        } catch (x) { setNet("relay", "err"); }
+        busy = false;
+      };
+      rtick(); setInterval(rtick, CFG.relayPollMs || 2000);
+    }
     async function poll() {
-      const txt = await (await fetch(NTFY_URL + "/json?poll=1&since=" + lastId)).text();
+      const r = await fetch(NTFY_URL + "/json?poll=1&since=" + lastId);
+      if (!r.ok) throw new Error("ntfy " + r.status);
+      const txt = await r.text();
       let ch = false; txt.split("\n").forEach(l => { if (l.trim()) { try { if (add(JSON.parse(l))) ch = true; } catch (x) {} } });
       return ch;
     }
     let pollT = null, errs = 0;
-    const tick = () => poll().then(ch => { if (ch) emit(); window.__liveNet = "ok"; }).catch(() => { window.__liveNet = "err"; });
-    function pollMode() { if (es) { es.close(); es = null; } if (!pollT) pollT = setInterval(tick, pollMs || 4000); window.__liveMode = "poll"; }
+    const tick = () => poll().then(ch => { if (ch) emit(); setNet("ntfy", "ok"); }).catch(() => { setNet("ntfy", "err"); });
+    // ntfy 확인 간격: 무대·진행자가 같은 와이파이 IP를 쓰면 둘이 합쳐 5초에 1건 한도 안이어야 한다(12-11 시험에서 4초 간격은 429)
+    function pollMode() { if (es) { es.close(); es = null; } if (!pollT) pollT = setInterval(tick, RELAY_URL ? 12000 : Math.max(pollMs || 0, 10000)); window.__liveMode = "poll"; }
     function stream() {
       if (es) es.close();
       es = new EventSource(NTFY_URL + "/sse?since=" + lastId);

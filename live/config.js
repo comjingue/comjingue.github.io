@@ -3,6 +3,9 @@
 window.LIVE_CONFIG = {
   // 실시간 중계: ntfy.sh 주제(받은 글은 12시간 뒤 자동 삭제). 시험은 주소 뒤 ?topic=다른이름 으로
   ntfyTopic: "cyl-live-2b23d3fc9943376d",
+  // 1순위 중계(Cloudflare Worker cy-live, 와이파이 한 IP에 몰려도 됨). 비어 있으면 ntfy.sh만 쓴다
+  relayUrl: "",
+  relayPollMs: 2000,
   joinUrl: "https://comjingue.github.io/live/",
   title: "환자였던 의사과학자, 공부가 예배가 될 때",
   when: "2027년 1월 9일(토) 15:20",

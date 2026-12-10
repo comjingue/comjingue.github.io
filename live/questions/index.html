@@ -54,8 +54,8 @@
 <div class="tools"><label><input type="checkbox" id="newest" checked> 새 글 위로</label><span class="net" id="net"></span></div>
 <main id="list"></main>
 
-<script src="../config.js"></script>
-<script src="../live.js"></script>
+<script src="../config.js?v=20261211"></script>
+<script src="../live.js?v=20261211"></script>
 <script>
 (function () {
   const L = window.CLive, C = L.CFG;
@@ -160,7 +160,7 @@
   $("newest").onchange = render;
   L.listen(all => { entries = all; refresh(); }, C.pollMs);
   addEventListener("storage", e => { if (e.key === L.MOD_LS) refresh(); });
-  setInterval(() => { $("net").textContent = !L.LIVE ? "LOCAL" : window.__liveNet === "err" ? "연결 확인 중…" : window.__liveMode === "poll" ? "4초마다 확인" : "실시간"; }, 1500);
+  setInterval(() => { $("net").textContent = !L.LIVE ? "LOCAL" : window.__liveNet === "err" ? "연결 확인 중…" : (window.__liveNets && window.__liveNets.relay === "ok") || window.__liveMode !== "poll" ? "실시간" : "10초마다 확인"; }, 1500);
   render();
 })();
 </script>
