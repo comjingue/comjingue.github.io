@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jin-Gyu Lee — Curriculum Vitae</title>
+<meta name="description" content="Jin-Gyu Lee, M.D.–Ph.D. Candidate. Physician-scientist. Flexible electronics, AI-based scoliosis management, musculoskeletal ultrasound.">
+<style>
+  :root{
+    --ink:#1a2430;
+    --muted:#5d6b7a;
+    --line:#e3e8ee;
+    --accent:#0e6e6e;
+    --accent-soft:#e6f1f1;
+    --bg:#ffffff;
+    --paper:#fbfcfd;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Inter","Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* Header */
+  header{
+    background:linear-gradient(135deg,#0e6e6e 0%,#12454f 100%);
+    color:#fff;
+    padding:64px 24px 56px;
+  }
+  .head-inner{max-width:var(--maxw);margin:0 auto;}
+  header h1{
+    margin:0;
+    font-size:2.6rem;
+    font-weight:700;
+    letter-spacing:-.02em;
+  }
+  header .en{
+    font-size:1.15rem;
+    font-weight:400;
+    opacity:.85;
+    margin-top:4px;
+  }
+  header .role{
+    margin-top:18px;
+    font-size:1.05rem;
+    font-weight:500;
+    opacity:.95;
+  }
+  header .aff{
+    margin-top:6px;
+    font-size:.98rem;
+    opacity:.8;
+    line-height:1.5;
+  }
+  .contact{
+    margin-top:24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    font-size:.92rem;
+  }
+  .contact a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4);}
+  .contact a:hover{border-color:#fff;text-decoration:none;}
+  .contact span{opacity:.85;}
+  .head-flex{display:flex;align-items:center;gap:38px;justify-content:space-between;}
+  .head-text{flex:1;min-width:0;}
+  .head-photo{
+    width:172px;height:230px;
+    object-fit:cover;object-position:center top;
+    border-radius:14px;
+    border:3px solid rgba(255,255,255,.55);
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
+    flex-shrink:0;
+  }
+  @media (max-width:600px){
+    .head-flex{flex-direction:column-reverse;align-items:flex-start;gap:22px;}
+    .head-photo{width:132px;height:176px;}
+  }
+
+  /* Layout */
+  main{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:8px 24px 80px;
+  }
+  section{
+    padding:36px 0 8px;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-child{border-bottom:none;}
+  h2{
+    font-size:.82rem;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color:var(--accent);
+    font-weight:700;
+    margin:0 0 22px;
+  }
+
+  .item{margin-bottom:20px;}
+  .item:last-child{margin-bottom:4px;}
+  .item .top{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    align-items:baseline;
+    flex-wrap:wrap;
+  }
+  .item .title{font-weight:600;color:var(--ink);}
+  .item .date{
+    color:var(--muted);
+    font-size:.86rem;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .item .sub{color:var(--muted);font-size:.95rem;margin-top:2px;}
+  .item .desc{margin-top:6px;font-size:.95rem;color:#3c4859;}
+
+  /* Research interest cards */
+  .ri{margin-bottom:18px;}
+  .ri .tag{
+    display:inline-block;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:.78rem;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:999px;
+    margin-bottom:6px;
+  }
+  .ri p{margin:0;font-size:.95rem;color:#3c4859;}
+
+  /* skill chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+  .chip{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:5px 11px;
+    font-size:.85rem;
+    color:#3c4859;
+  }
+  .skill-block{margin-bottom:16px;}
+  .skill-block .lbl{font-weight:600;font-size:.92rem;margin-bottom:7px;color:var(--ink);}
+
+  ul.clean{margin:0;padding-left:0;list-style:none;}
+  ul.clean li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:9px;
+    font-size:.95rem;
+    color:#3c4859;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;top:.62em;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .pub-authors b{color:var(--ink);}
+  .pub-venue{color:var(--muted);font-style:italic;}
+
+  /* Media */
+  .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;}
+  .media-card{
+    display:block;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--bg);
+    color:inherit;
+    text-decoration:none;
+    transition:box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+  }
+  .media-card:hover{
+    text-decoration:none;
+    box-shadow:0 6px 20px rgba(14,110,110,.13);
+    border-color:var(--accent);
+    transform:translateY(-2px);
+  }
+  .media-thumb{position:relative;aspect-ratio:16/9;background:#0d1418;}
+  .media-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .media-thumb .play{
+    position:absolute;left:50%;top:50%;
+    width:52px;height:52px;margin:-26px 0 0 -26px;
+    border-radius:50%;
+    background:rgba(14,110,110,.88);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .media-thumb .play::after{
+    content:"";
+    border-left:15px solid #fff;
+    border-top:9px solid transparent;
+    border-bottom:9px solid transparent;
+    margin-left:4px;
+  }
+  .media-thumb .dur{
+    position:absolute;right:8px;bottom:8px;
+    background:rgba(0,0,0,.78);color:#fff;
+    font-size:.74rem;padding:1px 6px;border-radius:3px;
+    letter-spacing:.02em;
+  }
+  .media-body{padding:13px 15px 15px;}
+  .media-body .m-title{font-weight:600;font-size:.96rem;color:var(--ink);line-height:1.45;}
+  .media-body .m-meta{margin-top:5px;font-size:.85rem;color:var(--muted);}
+  .media-body .m-desc{margin-top:8px;font-size:.88rem;color:#3c4859;line-height:1.55;}
+
+  .topnav{
+    position:absolute;top:16px;left:0;right:0;
+    max-width:var(--maxw);margin:0 auto;padding:0 24px;
+    display:flex;justify-content:space-between;font-size:.88rem;
+  }
+  .topnav a{color:rgba(255,255,255,.85);}
+  .topnav a:hover{color:#fff;text-decoration:none;}
+  body{position:relative;}
+  @media print{.topnav{display:none;}}
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.82rem;
+    padding:32px 24px 48px;
+  }
+  @media (max-width:560px){
+    header{padding:48px 20px 40px;}
+    header h1{font-size:2rem;}
+    main{padding:8px 20px 60px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav"><a href="./">← Home</a><span><a href="cv.html">한국어</a> · <a href="card.html">Business card</a></span></nav>
+<header>
+  <div class="head-inner head-flex">
+    <div class="head-text">
+      <h1>Jin-Gyu Lee</h1>
+      <div class="en">이진규</div>
+      <div class="role">M.D. – Ph.D. Candidate · Physician-Scientist</div>
+      <div class="aff">
+        Interdisciplinary Program in Bioengineering, College of Engineering, Seoul National University · Brain–Machine Interface Lab<br>
+        Kyungpook National University School of Medicine (M.D., 2023)
+      </div>
+      <div class="contact">
+        <a href="mailto:comjingue@gmail.com">comjingue@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jin-gyu-lee-profile/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/jingyulee___/" target="_blank" rel="noopener">Instagram</a>
+        <span>Seoul, Republic of Korea</span>
+      </div>
+    </div>
+    <img class="head-photo" src="assets/profile.jpg" alt="Jin-Gyu Lee profile photo" onerror="this.style.display='none'">
+  </div>
+</header>
+
+<main>
+
+  <section id="education">
+    <h2>Education &amp; Training</h2>
+
+    <div class="item">
+      <div class="top"><span class="title">Ph.D. Candidate, Interdisciplinary Program in Bioengineering, Seoul National University</span><span class="date">2025.09 – present</span></div>
+      <div class="sub">Brain–Machine Interface Lab</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Internship, Kyungpook National University Hospital</span><span class="date">2024</span></div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">M.D., Kyungpook National University School of Medicine</span><span class="date">2023</span></div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Visiting Researcher, Department of Chemistry, University of Illinois Urbana-Champaign (UIUC)</span><span class="date">2018</span></div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">M.S., School of Chemical and Biological Engineering, Seoul National University</span><span class="date">2018</span></div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">B.S., Chemical Engineering, POSTECH — Summa Cum Laude</span><span class="date">2015</span></div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Jeonbuk Science High School</span><span class="date">2011</span></div>
+      <div class="sub">Admitted through the mathematics special track</div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2>Research Interests</h2>
+
+    <div class="ri">
+      <span class="tag">Flexible Electronics</span>
+      <p>Liquid metal (LM)-based flexible sensors · data acquisition and platform design for physical AI training</p>
+    </div>
+    <div class="ri">
+      <span class="tag">AI Scoliosis Management</span>
+      <p>Scoliosis classification and management system based on 3D EOS, surface EMG and machine learning</p>
+    </div>
+    <div class="ri">
+      <span class="tag">TCR Orthosis + Targeted Botox</span>
+      <p>Combined protocol of the Tibial Counter Rotator orthosis and ultrasound-guided botulinum toxin A injection into the soleus and tibialis posterior for pediatric rotational deformities (internal tibial torsion, in-toeing gait) — shortening correction time by relieving dynamic equinovarus (retrospective cohort, n=348)</p>
+    </div>
+    <div class="ri">
+      <span class="tag">MSK Ultrasound</span>
+      <p>Clinical applications of diagnostic and interventional ultrasound (e.g., anterior approach via the interosseous membrane)</p>
+    </div>
+    <div class="ri">
+      <span class="tag">Clinical AI Agents</span>
+      <p>LLM-based agents for outpatient care and clinical decision support</p>
+    </div>
+    <div class="ri">
+      <span class="tag">BIA Patch Technology</span>
+      <p>Flexible bioimpedance (BIA) patch for soleus muscle monitoring (application to sarcopenia diagnosis)</p>
+    </div>
+    <div class="ri">
+      <span class="tag">MSK AI Platform</span>
+      <p>Pain-management medical devices and an integrated rehabilitation medicine platform</p>
+    </div>
+  </section>
+
+  <section id="certs">
+    <h2>Clinical Certifications &amp; Skills</h2>
+
+    <ul class="clean">
+      <li>Trigger Point Injection (TPI) training course, Korean Orthopedic Pain Society, 2024</li>
+      <li>Lifetime member and certified physician in upper abdominal ultrasound, Korean Society of Ultrasound in Medicine (KSUM), 2025</li>
+      <li>Musculoskeletal Ultrasound Expert Course — Spine Seminar &amp; Workshop (ultrasound scanning), Korean Musculoskeletal Ultrasound Society (KAOM), 2026.11</li>
+    </ul>
+
+    <div class="skill-block" style="margin-top:18px;">
+      <div class="lbl">Professional Memberships</div>
+      <ul class="clean">
+        <li>Korean Society of Clinical Pain — associate member</li>
+        <li>Korean Pain Research Society — associate member</li>
+        <li>Korean Society of Spine Pain — associate member</li>
+        <li>Korean Musculoskeletal Ultrasound Society — associate member</li>
+        <li>Korean Society of Neuromusculoskeletal Ultrasound — associate member</li>
+      </ul>
+    </div>
+
+    <div class="skill-block" style="margin-top:18px;">
+      <div class="lbl">C-arm guided nerve block</div>
+      <div class="chips">
+        <span class="chip">L-MBB</span><span class="chip">L-FJB</span><span class="chip">L-SNRB</span>
+        <span class="chip">C-MBB</span><span class="chip">C-FJB</span><span class="chip">TMBB</span>
+        <span class="chip">caudal EB</span><span class="chip">piriformis block</span><span class="chip">psoas block</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="lbl">USG-guided injection</div>
+      <div class="chips">
+        <span class="chip">shoulder</span><span class="chip">elbow</span><span class="chip">wrist</span>
+        <span class="chip">finger</span><span class="chip">knee</span><span class="chip">ankle</span><span class="chip">plantar</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="lbl">USG-guided Botox injection</div>
+      <div class="chips">
+        <span class="chip">soleus (posterior approach)</span>
+        <span class="chip">tibialis posterior (anterior approach via interosseous membrane)</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="lbl">Prolotherapy</div>
+      <div class="chips">
+        <span class="chip">elbow</span><span class="chip">ankle</span><span class="chip">wrist</span>
+        <span class="chip">knee</span><span class="chip">scapula</span><span class="chip">leg</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Work Experience</h2>
+
+    <div class="item">
+      <div class="top"><span class="title">Frontree — CMO (Chief Medical Officer)</span><span class="date">2026.07 – present</span></div>
+      <div class="sub">Startup · medical device platform for on-device AI multi-sensor analysis (wearable ECG patch “CardioSure”)</div>
+      <div class="desc">
+        <ul class="clean">
+          <li>Leads clinical evidence and regulatory strategy — prepared the US FDA Pre-Submission package (with a US regulatory consultancy) and reviewed the MFDS (Korea) pathway</li>
+          <li>2026 Research Idea Commercialization Challenge (Ministry of Health and Welfare · KHIDI) — passed preliminary, 1st and 2nd rounds; Excellence Award at the final Demo Day (KRW 30 million, 2026.12)</li>
+          <li>Finalist, 3rd Shin Kyuk-ho Lotte Young Entrepreneur Award (2026.10)</li>
+          <li>Outsome Founder Sprint, Cohort 8 — US go-to-market accelerator program (2026.11)</li>
+          <li>Selected presenting company, K-Startup session, KSIC 2027 (scheduled 2027.01)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Ph.D. Candidate — Interdisciplinary Program in Bioengineering, Seoul National University</span><span class="date">2025.09 – present</span></div>
+      <div class="sub">Brain–Machine Interface Lab</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Wipungdangdang Rehabilitation Medicine Clinic — Outpatient care</span><span class="date">2025.05 – 2025.08</span></div>
+      <div class="sub">Primary care physician</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Yeongnam Internal Medicine Clinic — Outpatient care</span><span class="date">2024.05 – 2025.05</span></div>
+      <div class="sub">Primary care physician</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Local dermatology clinic</span><span class="date">2024.03 – 2024.05</span></div>
+      <div class="sub">Primary care physician</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Intern, Kyungpook National University Hospital</span><span class="date">2023.03 – 2024.02</span></div>
+      <div class="sub">Residency training</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Clinical elective, Department of Rehabilitation Medicine, Kyungpook National University Hospital</span><span class="date">2022.07 – 2022.08</span></div>
+      <div class="sub">Sub-internship program</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Clinical elective and visiting research, Department of Rehabilitation Medicine, Seoul National University Bundang Hospital</span><span class="date">2022.01</span></div>
+      <div class="sub">Clerkship program</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Clinical elective, Department of Rehabilitation Medicine, Presbyterian Medical Center (Jesus Hospital), Jeonju</span><span class="date">2021.01 – 2021.02</span></div>
+      <div class="sub">Sub-internship program</div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <div class="item">
+      <div class="desc pub-authors"><b>Lee J-G, et al.</b> “<a href="https://doi.org/10.22802/jksbtp.2021.27.3.237" target="_blank" rel="noopener">Calculation of Socioeconomic Cost of Depression in Korea in 2019.</a>” <span class="pub-venue">Korean Journal of Biological Psychiatry</span> 27(3): 237–244 (2021).</div>
+    </div>
+    <div class="item">
+      <div class="desc pub-authors"><b>Lee J-G, et al.</b> “<a href="https://linkinghub.elsevier.com/retrieve/pii/S2468-1229(23)00072-5" target="_blank" rel="noopener">Radius palmar plate removal without carpal tunnel release: Correlation between plate position and median nerve symptoms.</a>” <span class="pub-venue">Hand Surgery and Rehabilitation</span> 42(3): 230–235 (2023). [Elsevier Masson]</div>
+    </div>
+    <div class="item">
+      <div class="desc pub-authors"><b>Lee J-G, et al.</b> “<a href="https://doi.org/10.1016/j.heliyon.2023.e19510" target="_blank" rel="noopener">Analysis of the mechanism and clinical classification of thoracolumbar scoliosis using three-dimensional EOS and surface electromyography.</a>” <span class="pub-venue">Heliyon (Cell Press)</span> 9(9): e19510 (2023).</div>
+    </div>
+    <div class="item">
+      <div class="desc pub-authors">Lee H-K, Lee H-J, <b>Lee J-G</b>, Lee JK, Kim J, Yoon JP, Choi Y. “<a href="https://doi.org/10.1186/s13064-026-00307-z" target="_blank" rel="noopener">Effect of visual stimulation on quantitative light-touch assessment using the active von Frey filament test.</a>” <span class="pub-venue">Discover Neuroscience</span> 21: 78 (2026). [Springer Nature]</div>
+    </div>
+    <div class="item">
+      <div class="desc pub-authors"><b>Lee J-G, et al.</b> “Efficacy of Tibial Counter Rotator (TCR) Orthosis and Botulinum Toxin A in Children with Rotational Deformities: A Retrospective Cohort Study.” <span class="pub-venue">Under review / In preparation</span>, 2026.</div>
+    </div>
+  </section>
+
+  <section id="presentations">
+    <h2>Conference Presentations</h2>
+    <div class="item">
+      <div class="desc pub-authors"><b>Lee J-G</b>, et al. “A Wearable Patch That Reads Lumbar Posture and Cues with Heat: Liquid-Metal Sensing and AI-Driven Closed-Loop Correction.” <span class="pub-venue">2026 Physician-Scientist Achievement Exchange Forum (Ministry of Health and Welfare · KHIDI, Seoul Dragon City)</span>, Poster, 2026.12.17 (scheduled).</div>
+    </div>
+    <div class="item">
+      <div class="desc pub-authors"><b>Lee J-G</b>, Lee Y, Yang Y, Park S. “Core-Shell Liquid Metal–fCNT Composite Strain Sensors and Multimodal Thermal-Haptic Feedback for AI-Powered Closed-Loop Scoliosis Management.” <span class="pub-venue">Korean Society of Medical and Biological Engineering (KOSOMBE) Spring Conference 2026</span>, Poster, 2026.05.</div>
+    </div>
+  </section>
+
+  <section id="patents">
+    <h2>Patents</h2>
+    <ul class="clean">
+      <li>Korean Patent No. 10-2016-1843265, “Drug delivery device” (2016)</li>
+      <li>Korean Patent No. 10-2016-0082919, “Biosensing device” (2016)</li>
+      <li>PCT Patent No. WO2018004182A1, “Biosensing device and drug delivery device” (2016)</li>
+    </ul>
+  </section>
+
+  <section id="grants">
+    <h2>Grants &amp; Funding</h2>
+
+    <div class="item">
+      <div class="top"><span class="title">Convergence Physician-Scientist Training Program (full-time track)</span><span class="date">2025 – present</span></div>
+      <div class="sub">Ministry of Health and Welfare · Korea Health Industry Development Institute (KHIDI) (ongoing)</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">AI Seoul Tech Research Support Program — Ph.D. scholar</span><span class="date">2026 – present</span></div>
+      <div class="sub">Seoul Metropolitan Government · Seoul Future Talent Foundation (ongoing)</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Pre-Startup Package</span><span class="date">2022</span></div>
+      <div class="sub">Ministry of SMEs and Startups · CEO of startup “Rehappy”</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">K-Startup Club Program</span><span class="date">2022</span></div>
+      <div class="sub">Ministry of SMEs and Startups</div>
+    </div>
+    <div class="item">
+      <div class="top"><span class="title">Youth Community Activation Program (selected and completed)</span><span class="date">2022</span></div>
+      <div class="sub">Daegu Metropolitan City · Head of youth community “人Star” — planned and ran educational outreach for underserved children and youth networking</div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <h2>Honours &amp; Awards</h2>
+    <ul class="clean">
+      <li>Excellence Award (KRW 30 million), Demo Day, 2026 Research Idea Commercialization Challenge (Frontree “CardioSure”), Ministry of Health and Welfare · KHIDI, 2026.12</li>
+      <li>Grand Prize (Minister of Health and Welfare Award), 7th Assistive Technology Hackathon, National Rehabilitation Center, 2026.08</li>
+      <li>Founder and head, non-profit group “人Star”, 2021.01</li>
+      <li>KNU Honors Scholarship, Kyungpook National University, 2021.05</li>
+      <li>Korea Leadership Development Scholarship Foundation scholar, 2021–2022</li>
+      <li>Korea Talent Award, Ministry of Education, 2020</li>
+      <li>Academic Excellence Scholarship, Kyungpook National University School of Medicine, 2019–2020</li>
+      <li>Best Research Award, Undergraduate Research Internship Program, Seoul National University Hospital, 2018</li>
+      <li>Kwanjeong Educational Foundation scholar (11th cohort), 2016–2018</li>
+      <li>Top graduate (Summa Cum Laude), POSTECH, 2015</li>
+      <li>Best Research Award, Undergraduate Research Program, POSTECH, 2014</li>
+      <li>Best Undergraduate Research Award, Department of Chemical Engineering, POSTECH, 2014</li>
+      <li>TV Chosun quiz show “Ring Expedition” (POSTECH vs. KAIST) — appearance and scholarship, 2012.07</li>
+      <li>Top-of-department scholarship, Department of Chemical Engineering, POSTECH, 2011.12</li>
+      <li>POSTECH Science &amp; Engineering Scholarship, 2011–2015</li>
+      <li>Silver Prize, Korean Mathematical Olympiad (KMO), middle school division, 2nd round, 2008.05</li>
+    </ul>
+  </section>
+
+  <section id="leadership">
+    <h2>Leadership &amp; Service</h2>
+    <ul class="clean">
+      <li>Founding President, Korean Young Physician-Scientist Network (KYPSN) — non-profit association, 2026 – present (<a href="https://kypsn.org" target="_blank" rel="noopener">kypsn.org</a>)</li>
+      <li>President, Student Council, Department of Chemical Engineering, POSTECH · Council of Department Representatives, 2014</li>
+      <li>POSTECH short-term study abroad program (Austria), 2014.07</li>
+      <li>Overseas volunteer, KOPION “Our Future Sharing” team, Ethiopia (3 weeks), 2013.01</li>
+    </ul>
+  </section>
+
+  <section id="talks">
+    <h2>Invited Talks &amp; Mentoring</h2>
+    <ul class="clean">
+      <li>KAPS (Korean Association of Physician Scientists) · National Academy of Medicine of Korea policy forum — panel discussion (protected research time during residency; dedicated research-resident positions), 2026.12</li>
+      <li>Korean Young Physician Scientists Night 2026 — organized and hosted the KYPSN launch forum (with Bluepoint Partners), 2026.12</li>
+      <li>Hyundai Chungun High School, Ulsan — Think Creative lecture “Becoming a physician-scientist: between medicine and engineering”, 2026.11</li>
+      <li>Smart Life Week (SLW) 2026 — research exhibit and public presentation at the Seoul Future Talent Foundation booth (AI Seoul Tech Research Support Program), 2026.10</li>
+      <li>Shakers youth mission camp — elective lectures on engineering and medical careers, 2026.07 · 08</li>
+      <li>94th CMF Student Retreat — elective lecture (Honam Theological University, Gwangju), 2026.07</li>
+      <li>Jeonbuk National University Medical School — career mentoring on medicine–engineering convergence, 2026.03</li>
+      <li>Yeongjin High School, Daegu — career mentoring, 2025.12</li>
+      <li>Yongjeong Middle School, Boseong — career mentoring, 2025.08</li>
+      <li>Hyundai Chungun High School, Ulsan — career talk, 2025.05</li>
+      <li>Yugyeong Hall dormitory — special lecture (人Star), 2025.04</li>
+      <li>Namcheon Church retreat — testimony, 2025.02</li>
+      <li>Korea Talent Award “Talent of the Month” lecture, 2024.11</li>
+      <li>Haeundae High School, Busan — career mentoring, 2024.10</li>
+      <li>Yeonggwang Girls’ Middle School, Yeongju — career mentoring (grades 7–9), 2024.06</li>
+      <li>Hyundai Chungun High School — career mentoring “Think Creative”, 2024.06</li>
+      <li>Community children’s center — career mentoring (grades 1–9, 人Star), 2024.05</li>
+      <li>Gyeongun Happy Homeschooling, Daegu — career mentoring, 2024.05</li>
+      <li>Career mentoring (Wisdom Life School), 2023.06 · 2024.06</li>
+      <li>Unhwa Church young adults’ group and retreat — testimony, 2022.05</li>
+      <li>Wisdom Life School — online mentoring “Finding joy in hardship”, 2022.02</li>
+      <li>Dongang Church youth group, Busan — testimony, 2019.09</li>
+      <li>Hi There career mentoring (ongoing), 2024 – 2026</li>
+    </ul>
+  </section>
+
+  <section id="writing">
+    <h2>Writing &amp; Columns</h2>
+    <ul class="clean">
+      <li>Columnist, “Young Doctors’ Column”, Medical Times (Korean medical newspaper) — Medical Mavericks (Kyungpook National University School of Medicine) 2021–2022; ToBeDoctor 2025–2026 · 11 columns (in Korean, listed below)</li>
+      <li>Essayist on Brunch Story — about 70 essays published</li>
+    </ul>
+    <ul class="clean" style="margin-top:12px">
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1168652" target="_blank" rel="noopener">How young physician-scientists can grow</a>”, 2026.05.11</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1166902" target="_blank" rel="noopener">The year has gone, but we remain</a>”, 2026.01.19</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1165962" target="_blank" rel="noopener">Every human movement begins with muscle</a>”, 2025.11.10</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1164844" target="_blank" rel="noopener">What happens when a doctor does research</a>”, 2025.08.18</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1150869" target="_blank" rel="noopener">Somewhere between ease and anxiety</a>”, 2022.12.05</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1149221" target="_blank" rel="noopener">Wrapping up clinical years before the licensing exam</a>”, 2022.09.05</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1147711" target="_blank" rel="noopener">The rush to medical school, seen by a transfer student</a>”, 2022.06.07</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1145938" target="_blank" rel="noopener">Two paths for doctors: clinical vs. basic science (feat. translational researchers)</a>”, 2022.02.28</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1145161" target="_blank" rel="noopener">I came to help, but I was the one helped</a>”, 2022.01.12</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1141778" target="_blank" rel="noopener">To medical students who have only ever studied: what is your second self?</a>”, 2021.07.19</li>
+      <li>“<a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1140421" target="_blank" rel="noopener">The link between medicine and engineering in evolving future healthcare</a>”, 2021.05.10</li>
+    </ul>
+  </section>
+
+  <section id="media">
+    <h2>Media &amp; Interviews</h2>
+    <div class="media-grid">
+
+      <a class="media-card" href="https://www.youtube.com/watch?v=2SpUj6QUDQ8" target="_blank" rel="noopener">
+        <div class="media-thumb">
+          <img src="https://i.ytimg.com/vi/2SpUj6QUDQ8/hqdefault.jpg" alt="EP.02 video thumbnail" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">7:30</span>
+        </div>
+        <div class="media-body">
+          <div class="m-title">[EP.02 Future Talents on AI] Living as a researcher in the AI era</div>
+          <div class="m-meta">Seoul Future Talent Foundation · YouTube interview (Korean) · 2026.12</div>
+          <div class="m-desc">As a researcher in the AI Seoul Tech program, talks about critical thinking and domain knowledge when using AI, challenges and failures in research, and career choices.</div>
+        </div>
+      </a>
+
+      <a class="media-card" href="https://www.youtube.com/watch?v=zip6OVHMq9Y" target="_blank" rel="noopener">
+        <div class="media-thumb">
+          <img src="https://i.ytimg.com/vi/zip6OVHMq9Y/hqdefault.jpg" alt="EP.01 video thumbnail" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">7:17</span>
+        </div>
+        <div class="media-body">
+          <div class="m-title">[EP.01 Future Talents on AI] Stories from AI Seoul Tech researchers</div>
+          <div class="m-meta">Seoul Future Talent Foundation · YouTube interview (Korean) · 2026.12</div>
+          <div class="m-desc">Interview on joining the AI Seoul Tech Research Support Program, the research and its results, and how it could change daily life.</div>
+        </div>
+      </a>
+
+      <a class="media-card" href="https://www.youtube.com/watch?v=I3gxw4sknkM" target="_blank" rel="noopener">
+        <div class="media-thumb">
+          <img src="https://i.ytimg.com/vi/I3gxw4sknkM/hqdefault.jpg" alt="Smart Life Week 2026 video thumbnail" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">3:48</span>
+        </div>
+        <div class="media-body">
+          <div class="m-title">Stories of future talents at Smart Life Week (SLW) 2026</div>
+          <div class="m-meta">Seoul Future Talent Foundation · YouTube interview (Korean) · 2026.11</div>
+          <div class="m-desc">Presented research results to the public at Smart Life Week 2026 as a selected AI Seoul Tech researcher, and took part in an on-site interview.</div>
+        </div>
+      </a>
+
+      <a class="media-card" href="https://www.youtube.com/watch?v=_XOvhQ1yYFs" target="_blank" rel="noopener">
+        <div class="media-thumb">
+          <img src="https://i.ytimg.com/vi/_XOvhQ1yYFs/hqdefault.jpg" alt="SilSo interview video thumbnail" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">17:01</span>
+        </div>
+        <div class="media-body">
+          <div class="m-title">[SilSo Interview] A dream found at the threshold of death</div>
+          <div class="m-meta">SilSo · YouTube interview (Korean) · 2026.07</div>
+          <div class="m-desc">Long-form interview on recovery after a traumatic brain hemorrhage, a “bonus life”, and the path of a physician-scientist who turned failure into an asset.</div>
+        </div>
+      </a>
+
+    </div>
+    <ul class="clean" style="margin-top:18px">
+      <li>Medigate News — interview “<a href="https://www.medigatenews.com/news/627036999" target="_blank" rel="noopener">Finding the way together and speaking up on policy: why young physician-scientists united</a>” (KYPSN), 2026.12 (Korean)</li>
+      <li>Bridge Economy — “<a href="https://www.viva100.com/article/20261213500407" target="_blank" rel="noopener">Physician-scientists: research time must be guaranteed for sustainable work</a>” (KAPS · National Academy of Medicine of Korea policy forum), 2026.12 (Korean)</li>
+      <li>The Bio — “<a href="https://www.thebionews.net/news/articleView.html?idxno=30214" target="_blank" rel="noopener">Young physician-scientists gather: Bluepoint and KYPSN host ‘Physician Scientists Night’</a>”, 2026.11 (Korean)</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Jin-Gyu Lee · Curriculum Vitae · Last updated 2026.12
+</footer>
+
+</body>
+</html>
