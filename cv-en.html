@@ -224,7 +224,25 @@
   .topnav a{color:rgba(255,255,255,.85);}
   .topnav a:hover{color:#fff;text-decoration:none;}
   body{position:relative;}
-  @media print{.topnav{display:none;}}
+  @media print{
+    .topnav{display:none;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .item,.ri,.media-card,ul.clean li{break-inside:avoid;}
+    .media-card{transform:none!important;}
+    @page{size:A4;margin:12mm 10mm;}
+    body{font-size:12.5px;line-height:1.5;background:#fff;}
+    header{padding:26px 28px 24px;}
+    .head-photo{width:120px;height:160px;}
+    main{max-width:none;padding:0 28px 20px;}
+    section{padding:16px 0 4px;}
+    h2{margin:0 0 10px;}
+    .item{margin-bottom:8px;}
+    ul.clean li{margin-bottom:3px;}
+    .ri{margin-bottom:8px;}
+    .media-grid{grid-template-columns:repeat(4,1fr);gap:10px;}
+    .media-body .m-desc{display:none;}
+    footer{padding:12px;}
+  }
 
   footer{
     text-align:center;
